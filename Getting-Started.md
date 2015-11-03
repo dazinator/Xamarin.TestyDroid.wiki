@@ -4,14 +4,16 @@
 
 2. In your new project, open "AndroidManifest.xml" and make a note of the package name - you will need this later.
 
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="yourpackagename" android:versionCode="1" android:versionName="1.0" android:installLocation="auto">
 	...
 </manifest>
+```
 
 3. Next, add a new class to your tests project that looks like this:
 
-```
+```c#
 namespace Your.Default.Namespace
 {
     [Instrumentation(Name = "your.default.namespace.TestInstrumentation")]
