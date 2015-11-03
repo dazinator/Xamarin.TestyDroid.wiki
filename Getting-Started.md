@@ -41,7 +41,7 @@ Together, the `PackageName` and the `ClassPath` allow us to identify and launch 
 
 **The next steps you will most likely want to put in your automated build process (like Team City) etc:**
 
-5. Do a release build of your tests project to produce which produces an APK file.
+5. Do a release build of your tests project to produce it's APK file.
 
 6. Run Xamarin.TestyDroid.exe with the necessary arguments - it will launch an emulator, load your AVD, install your tests APK, and kick off the tests, reporting the tests outcome.
 
