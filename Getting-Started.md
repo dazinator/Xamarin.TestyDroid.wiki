@@ -31,7 +31,7 @@ namespace Your.Default.Namespace
 }
 ```
 
-Note the attribute above this class. The Name property of this attribute must be set to the namespace of this class, in lower case, plus the class name in the correct case! 
+Note: You will obviously want to put it in the correct namespace for your project. The important thing is the attribute above this class. The Name property of this attribute must be set to the namespace of this class, in lower case, plus the class name in the correct case! 
 
 Make a note of this value - will refer to this as the `ClassPath`
 
