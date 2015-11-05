@@ -141,5 +141,5 @@ To improve the reports that show up in Team City, change your `TestInstrumentati
 
 ```
 
-This used reflection to get at the `AndroidRunner` once the tests have finished. It then produces an XML report that TestyDroid knows how to understand. TestyDroid parses this report to obtain more detailed test results which it then hands to a reporter to report to a build system of choice such as Team City.
+This uses reflection to get at the `AndroidRunner` once the tests have finished. It then produces an XML report that TestyDroid knows how to understand. TestyDroid parses this report to obtain more detailed test results which it then hands to a reporter to report to a build system of choice such as Team City.
 
