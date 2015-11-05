@@ -11,39 +11,41 @@
 </manifest>
 ```
 
+3. Add the Xamarin.TestyDroid NuGet package to your Tests project. Found on NuGet here: https://www.nuget.org/packages/Xamarin.TestyDroid/
+
 3. Next, add a new class to your tests project that looks like this:
 
 ```c#
+
+
 namespace Your.Default.Namespace
 {
-    [Instrumentation(Name = "your.default.namespace.TestInstrumentation")]
-    public class TestInstrumentation : TestSuiteInstrumentation
-    {
+    [Instrumentation(Name = "crmcross.android.tests.TestInstrumentation")]
+    public class TestInstrumentation : TestyDroid.Android.TestyDroidTestSuiteInstrumentation
+    {  
         public TestInstrumentation(IntPtr handle, JniHandleOwnership transfer) : base(handle, transfer)
         {
         }
 
         protected override void AddTests()
-        {           
+        {             
             AddTest(Assembly.GetExecutingAssembly());
         }
-    }
+    }  
 }
 ```
 
-Note: You will obviously want to put it in the correct namespace for your project. The important thing is the attribute above this class. The Name property of this attribute must be set to the namespace of this class, in lower case, plus the class name in the correct case! 
+Note: Adjust the namespace appropriately. The **important ** thing is the attribute above this class. The Name property of this attribute must be set to the namespace of this class, in lower case, plus the class name in the correct case! 
 
 Make a note of this value - will refer to this as the `ClassPath`
 
-Together, the `PackageName` and the `ClassPath` allow us to identify and launch the instrument (run the tests) on the android device.
-
-4. Add the `Xamarin.TestyDroid` NuGet package to your solution. Found on NuGet here: https://www.nuget.org/packages/Xamarin.TestyDroid/
+You will need the `PackageName` and the `ClassPath` as arguments to pass into `TestyDroid.exe` later. 
 
 **The next steps you will most likely want to put in your automated build process (like Team City) etc:**
 
 5. Do a release build of your tests project to produce it's APK file.
 
-6. Run Xamarin.TestyDroid.exe with the necessary arguments - it will launch an emulator, load your AVD, install your tests APK, and kick off the tests, reporting the tests outcome.
+6. Run Xamarin.TestyDroid.exe with the necessary arguments - it will launch an emulator, run all of your tests, and report the results..
 
 You can run Xamarin.TestyDroid from the Package Manager Console in VS if you wish to test this:
 
@@ -51,5 +53,7 @@ Example (substitute arguments as necessary) - see README for decription of argum
 ```
 Xamarin.TestyDroid.exe -e "C:\Program Files (x86)\Android\android-sdk\tools\emulator.exe" -d "C:\Program Files (x86)\Android\android-sdk\platform-tools\adb.exe" -f "src\YouTestsProject\bin\Release\your.tests.apk-Signed.apk" -i "AVD_GalaxyNexus_ToolsForApacheCordova" -n "package name" -c "your.default.namespace.TestInstrumentation" -w 120
 ```
+
+When setting up a TeamCity build step to do this, remember to use the `-r TeamCity` argument so that TestyDroid will output test results in a TeamCity format. This will make them appear as a tab on the TeamCity ui.
 
 
