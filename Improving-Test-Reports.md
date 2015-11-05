@@ -1,6 +1,6 @@
 By default the Xamarin `TestSuiteInstrumentation` doesn't provide a very granular report.
 
-To improve the reports that show up in Team City, change you `TestInstrumentation` to look like this.
+To improve the reports that show up in Team City, change your `TestInstrumentation` to look like this.
 
 ```csharp
 
