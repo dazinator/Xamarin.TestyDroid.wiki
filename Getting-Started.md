@@ -45,7 +45,7 @@ You will need the `PackageName` and the `ClassPath` as arguments to pass into `T
 
 5. Do a release build of your tests project to produce it's APK file.
 
-6. Run Xamarin.TestyDroid.exe with the necessary arguments - it will launch an emulator, run all of your tests, and report the results..
+6. Run Xamarin.TestyDroid.exe with the [necessary arguments](https://github.com/dazinator/Xamarin.TestyDroid#usage) - it will launch an emulator, run all of your tests, and report the results..
 
 You can run Xamarin.TestyDroid from the Package Manager Console in VS if you wish to test this:
 
