@@ -20,7 +20,7 @@
 
 namespace Your.Default.Namespace
 {
-    [Instrumentation(Name = "crmcross.android.tests.TestInstrumentation")]
+    [Instrumentation(Name = "your.default.namespace.TestInstrumentation")]
     public class TestInstrumentation : TestyDroid.Android.TestyDroidTestSuiteInstrumentation
     {  
         public TestInstrumentation(IntPtr handle, JniHandleOwnership transfer) : base(handle, transfer)
