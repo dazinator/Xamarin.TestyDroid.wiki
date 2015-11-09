@@ -51,7 +51,7 @@ You can run Xamarin.TestyDroid from the Package Manager Console in VS if you wis
 
 Example (substitute arguments as necessary) - see README for decription of arguments.
 ```
-Xamarin.TestyDroid.exe -e "C:\Program Files (x86)\Android\android-sdk\tools\emulator.exe" -d "C:\Program Files (x86)\Android\android-sdk\platform-tools\adb.exe" -f "src\YouTestsProject\bin\Release\your.tests.apk-Signed.apk" -i "AVD_GalaxyNexus_ToolsForApacheCordova" -n "package name" -c "your.default.namespace.TestInstrumentation" -w 120
+TestyDroid.exe -e "C:\Program Files (x86)\Android\android-sdk\tools\emulator.exe" -d "C:\Program Files (x86)\Android\android-sdk\platform-tools\adb.exe" -f "src\YouTestsProject\bin\Release\your.tests.apk-Signed.apk" -i "AVD_GalaxyNexus_ToolsForApacheCordova" -n "package name" -c "your.default.namespace.TestInstrumentation" -w 120
 ```
 
 When setting up a TeamCity build step to do this, remember to use the `-r TeamCity` argument so that TestyDroid will output test results in a TeamCity format. This will make them appear as a tab on the TeamCity ui.
