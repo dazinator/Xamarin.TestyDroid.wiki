@@ -13,5 +13,5 @@ Sometimes, an emulator may not be `killed` and this can lead to it hanging aroun
 
 * `Abort` - Will check for an emulator that is already running on the same port and will throw an exception of one is found. This is the Default.
 * `KillExisting`- Will kill the existing emulator that is running on the same port, before launching the new instance.
-* `ReuseExisting` - Will re-use the existing emulator that is already running on the same port, else will launch a new one. If it has re-used an existing one, it will leave it open afterwards.
+* `ReuseExisting` - Will re-use the existing emulator that is already running on the same port, else will launch a new one. If it has re-used an existing one, it will leave it open afterwards. This is recommended if you want speedier builds, as you can leave the emulator running which results in a time reduction as no longer need to wait for the device to boot.
 * `ReuseExistingThenKill` - Will re-use the existing emulator that is already running on the same port, else will launch a new one. Will kill the emulator afterwards.
