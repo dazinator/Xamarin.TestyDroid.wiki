@@ -8,3 +8,10 @@ Then restart the Team City build agent windows service.
 # Build Step
 When calling TestyDroid.exe from a TeamCity build step, remember to use the `-r TeamCity` argument so that TestyDroid.exe will output test results in a TeamCity format. This will make them appear as a tab on the TeamCity UI.
 
+# Single Instance Mode
+Sometimes, an emulator may not be `killed` and this can lead to it hanging around on your build machine. When calling TestyDroid.exe you can make it check for an already running instance of an Android device, and do different things. Use the `-s` argument (or `--single-instance-mode` is the long version of this) with one of the following:
+
+* `Abort` - Will check for an emulator that is already running on the same port and will abort the program if one is found.
+* `KillExisting`- Will kill the existing emulator that is running on the same port, before launching the new instance.
+* `ReuseExisting` - Will re-use the existing emulator that is already running on the same port, else will launch a new one. If it has re-used an existing one, it will leave it open afterwards.
+* `ReuseExistingThenKill` - Will re-use the existing emulator that is already running on the same port, else will launch a new one. Will kill the emulator afterwards.
