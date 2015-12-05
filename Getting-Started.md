@@ -56,4 +56,16 @@ TestyDroid.exe -e "C:\Program Files (x86)\Android\android-sdk\tools\emulator.exe
 
 When setting up a TeamCity build step to do this, remember to use the `-r TeamCity` argument so that TestyDroid will output test results in a TeamCity format. This will make them appear as a tab on the TeamCity ui.
 
+# Viewing the report file
+If you aren't using Team City, you might like to view the report xml file that TestyDroid writes to the device.
+
+The adb command for that is:
+
+```
+adb -s emulator-5554 shell cat /data/data/[your package name]/files/TestyDroid.Android.ReportBuilder.xml
+
+```
+
+Obviously, substitute `emulator-5554` for your device name, and [your package name] with the package name of your apk.
+
 
